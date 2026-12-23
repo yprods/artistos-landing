@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artistos — דפי צביעה מכל תמונה</title>
+<meta name="description" content="Artistos הופכת כל תמונה לדף צביעה עם בינה מלאכותית שרצה רק בטלפון. 72 דפים, 12 מנדלות, דפים לקטנטנים, 12 סוגי נייר ומכחולים אמיתיים.">
+<meta name="theme-color" content="#fff7ed">
+<meta property="og:title" content="Artistos — every photo becomes a coloring page">
+<meta property="og:description" content="On-device AI turns your photos into clean coloring pages. Mandalas, pages for little ones, real crayons and markers.">
+<meta property="og:image" content="assets/screen-mandala.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2937; --muted: #5b6474; --bg: #fffaf3; --card: #ffffff; --line: rgba(31,41,55,.09);
+    --pink: #f472b6; --yellow: #facc15; --blue: #3b82f6; --green: #34d399; --orange: #fb923c; --violet: #a78bfa;
+    --radius: 22px; --shadow: 0 18px 50px -18px rgba(31,41,55,.25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Heebo', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  [lang="en"] body, body.en { font-family: 'Fredoka', 'Heebo', system-ui, sans-serif; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; font-weight: 800; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.9rem); }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--muted); max-width: 34em; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(12px); background: rgba(255,250,243,.78); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .nav .links { display: flex; gap: 22px; margin-inline-start: auto; font-weight: 500; color: var(--muted); }
+  .nav .links a { text-decoration: none; } .nav .links a:hover { color: var(--ink); }
+  .lang { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+  @media (max-width: 760px) { .nav .links { display: none; } .lang { margin-inline-start: auto; } }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 16px; font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-play { background: #111827; color: #fff; box-shadow: var(--shadow); }
+  .btn-play svg { width: 26px; height: 26px; flex: none; }
+  .btn-play small { display: block; font-size: .72rem; font-weight: 500; opacity: .8; line-height: 1.1; }
+  .btn-play b { display: block; font-size: 1.1rem; line-height: 1.2; }
+  .btn-ghost { border: 2px solid var(--ink); }
+  .soon { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .95rem; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 64px 0 40px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 10px; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .9rem; margin-bottom: 18px; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.2); }
+  .scribble { background: linear-gradient(transparent 62%, rgba(250,204,21,.55) 62%, rgba(250,204,21,.55) 90%, transparent 90%); padding: 0 .1em; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; z-index: -1; }
+  .b1 { width: 420px; height: 420px; background: var(--pink); top: -120px; inset-inline-end: -120px; }
+  .b2 { width: 360px; height: 360px; background: var(--yellow); bottom: -160px; inset-inline-start: -80px; }
+  .b3 { width: 260px; height: 260px; background: var(--blue); top: 40%; inset-inline-end: 30%; opacity: .2; }
+  .phone { position: relative; width: min(320px, 78vw); margin-inline: auto; border-radius: 44px; padding: 12px; background: #111827; box-shadow: 0 40px 80px -30px rgba(17,24,39,.55); transform: rotate(-3deg); }
+  [dir="ltr"] .phone { transform: rotate(3deg); }
+  .phone img { border-radius: 34px; aspect-ratio: 390 / 844; object-fit: cover; width: 100%; }
+  .phone::before { content: ''; position: absolute; top: 22px; left: 50%; width: 80px; height: 22px; background: #111827; border-radius: 0 0 14px 14px; transform: translateX(-50%); z-index: 1; }
+  .float { position: absolute; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow); font-weight: 700; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+  .f1 { top: 14%; inset-inline-start: -8%; } .f2 { bottom: 12%; inset-inline-end: -10%; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; text-align: center; } .hero .lead { margin-inline: auto; } .hero .cta { justify-content: center; } .f1 { inset-inline-start: -2%; } .f2 { inset-inline-end: -2%; } }
+
+  section { padding: 72px 0; }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+  .head .lead { margin-inline: auto; }
+  .kicker { font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; margin-bottom: 8px; }
+
+  /* before / after */
+  .ba { display: grid; grid-template-columns: 1fr; gap: 22px; justify-items: center; }
+  .ba-frame { position: relative; width: min(560px, 100%); aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow); user-select: none; touch-action: pan-y; cursor: ew-resize; }
+  .ba-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba-top { clip-path: inset(0 0 0 var(--cut, 50%)); }
+  .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 0; }
+  .ba-handle::before { content: ''; position: absolute; top: 0; bottom: 0; left: -2px; width: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .ba-handle span { position: absolute; top: 50%; left: 0; width: 46px; height: 46px; transform: translate(-50%, -50%); background: #fff; border-radius: 50%; box-shadow: var(--shadow); display: grid; place-items: center; font-weight: 800; }
+  .ba-tag { position: absolute; top: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(17,24,39,.75); color: #fff; font-size: .8rem; font-weight: 700; }
+  .ba-tag.l { left: 14px; } .ba-tag.r { right: 14px; }
+  .ba-pick { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .ba-pick button { border: 2px solid transparent; background: #fff; border-radius: 16px; padding: 4px; cursor: pointer; box-shadow: 0 4px 14px -8px rgba(0,0,0,.3); }
+  .ba-pick button[aria-pressed="true"] { border-color: var(--ink); }
+  .ba-pick img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
+  .note { text-align: center; color: var(--muted); font-size: .92rem; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; margin-bottom: 14px; }
+  .card p { color: var(--muted); margin: 0; }
+
+  /* showcase */
+  .show { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .show + .show { margin-top: 72px; }
+  .show.rev > :first-child { order: 2; }
+  .shot { width: min(300px, 80%); margin-inline: auto; border-radius: 36px; padding: 10px; background: #111827; box-shadow: var(--shadow); }
+  .shot img { border-radius: 28px; }
+  .ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; align-items: baseline; }
+  .ticks li::before { content: '✓'; color: #10b981; font-weight: 800; }
+  @media (max-width: 820px) { .show { grid-template-columns: 1fr; } .show.rev > :first-child { order: 0; } }
+
+  /* privacy band */
+  .band { background: #111827; color: #f9fafb; border-radius: 32px; padding: 48px; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+  .band .lead { color: #cbd5e1; }
+  .shield { width: 96px; height: 96px; border-radius: 28px; background: linear-gradient(135deg, var(--green), var(--blue)); display: grid; place-items: center; font-size: 2.6rem; }
+  @media (max-width: 700px) { .band { grid-template-columns: 1fr; text-align: center; padding: 32px 24px; } .shield { margin-inline: auto; } }
+
+  /* faq */
+  details { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+  details + details { margin-top: 12px; }
+  summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::after { content: '+'; font-size: 1.4rem; line-height: 1; color: var(--muted); }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+
+  .final { text-align: center; }
+  .final .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .credits { font-size: .78rem; opacity: .85; width: 100%; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .btn:hover { transform: none; } html { scroll-behavior: auto; } }
+  [data-en] { }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Artistos</a>
+    <nav class="links">
+      <a href="#photo" data-t="nav.photo">מתמונה לדף</a>
+      <a href="#features" data-t="nav.features">מה יש באפליקציה</a>
+      <a href="#privacy" data-t="nav.privacy">פרטיות</a>
+      <a href="#faq" data-t="nav.faq">שאלות</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="wrap">
+      <div>
+        <span class="pill"><i></i><span data-t="hero.pill">חדש: בינה מלאכותית שרצה בטלפון</span></span>
+        <h1 data-t="hero.title" data-html>כל תמונה הופכת <span class="scribble">לדף צביעה</span></h1>
+        <p class="lead" data-t="hero.lead">מצלמים את הצעצוע, החתול או הספל — ותוך שניות מקבלים קווי מתאר נקיים שאפשר לצבוע באצבע. ועוד 72 דפים מוכנים, מנדלות, נייר אמיתי ומכחולים שמרגישים כמו בחיים.</p>
+        <div class="cta">
+          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=art.colordev.dafitzviya" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3 13.4 12 3.6 21.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#facc15" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#3b82f6" d="M13.4 12 3.6 2.3c.3-.2.8-.2 1.2 0l12 6.3z"/><path fill="#f472b6" d="m13.4 12 3.4 3.4-12 6.3c-.4.2-.9.2-1.2 0z"/></svg>
+            <span><small data-t="cta.get">הורידו מ-</small><b>Google Play</b></span>
+          </a>
+          <span class="soon" data-t="cta.ios">ל-iPhone — בקרוב</span>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div class="phone"><img src="assets/screen-mandala.jpg" alt="Artistos — צביעת מנדלה" data-alt="shot.mandala"></div>
+        <div class="float f1">🖍️ <span data-t="float.1">צבע פנדה אמיתי</span></div>
+        <div class="float f2">🔒 <span data-t="float.2">בלי העלאה לענן</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photo">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="kicker" data-t="photo.kicker">מתמונה לדף צביעה</div>
+        <h2 data-t="photo.title">גוררים — ורואים את הקסם</h2>
+        <p class="lead" data-t="photo.lead">הבינה המלאכותית מזהה את החפץ, מורידה את הרקע ומציירת קווים רציפים וסגורים, כך שהדלי ממלא כל אזור בדיוק. התוצאות כאן נוצרו באפליקציה עצמה.</p>
+      </div>
+      <div class="ba reveal">
+        <div class="ba-frame" id="ba" style="--cut:50%">
+          <img id="ba-photo" src="assets/toycar-vintage-photo.jpg" alt="">
+          <img id="ba-lines" class="ba-top" src="assets/toycar-vintage-lines.png" alt="">
+          <span class="ba-tag l" data-t="ba.left">תמונה</span>
+          <span class="ba-tag r" data-t="ba.right">דף צביעה</span>
+          <div class="ba-handle"><span>⇆</span></div>
+        </div>
+        <div class="ba-pick" role="group" aria-label="examples">
+          <button type="button" aria-pressed="true" data-k="toycar-vintage"><img src="assets/toycar-vintage-photo.jpg" alt="מכונית צעצוע" data-alt="ex.car"></button>
+          <button type="button" aria-pressed="false" data-k="teddy-steiff"><img src="assets/teddy-steiff-photo.jpg" alt="דובי" data-alt="ex.teddy"></button>
+          <button type="button" aria-pressed="false" data-k="kitten-focused"><img src="assets/kitten-focused-photo.jpg" alt="חתלתול" data-alt="ex.kitten"></button>
+          <button type="button" aria-pressed="false" data-k="mug-ovaltine"><img src="assets/mug-ovaltine-photo.jpg" alt="ספל" data-alt="ex.mug"></button>
+        </div>
+        <p class="note" data-t="ba.note">שלושה סגנונות: קל, מאוזן ומפורט — ואפשר להוסיף או למחוק קו לפני שמתחילים לצבוע.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="kicker" data-t="feat.kicker">מה יש באפליקציה</div>
+        <h2 data-t="feat.title">סטודיו ציור קטן בכיס</h2>
+      </div>
+      <div class="grid">
+        <div class="card reveal"><div class="ic" style="background:#fde7f3">🌸</div><h3 data-t="f1.t">72 דפי צביעה</h3><p data-t="f1.p">חיות, דינוזאורים, ים, כלי רכב, חלל — ועכשיו גם 12 מנדלות ו-12 דפים גדולים ופשוטים לקטנטנים.</p></div>
+        <div class="card reveal"><div class="ic" style="background:#fef3c7">🖍️</div><h3 data-t="f2.t">מכחולים שמרגישים אמיתיים</h3><p data-t="f2.p">עיפרון, עט דיו, טוש, צבע פנדה ומכחול רך — עם מרקם שמגיב לנייר.</p></div>
+        <div class="card reveal"><div class="ic" style="background:#dbeafe">📄</div><h3 data-t="f3.t">12 סוגי נייר</h3><p data-t="f3.p">בלוק סקיצות, נייר אקוורל, קנבס, נייר קראפט, נייר כהה ועוד — מחליפים נייר בלי לאבד את הציור.</p></div>
+        <div class="card reveal"><div class="ic" style="background:#d1fae5">🪣</div><h3 data-t="f4.t">דלי מילוי חכם</h3><p data-t="f4.p">נגיעה אחת צובעת אזור שלם, ו"להישאר בקווים" שומר שהצבע לא יברח מהשורה.</p></div>
+        <div class="card reveal"><div class="ic" style="background:#ede9fe">↩️</div><h3 data-t="f5.t">ביטול בלי פחד</h3><p data-t="f5.p">כל קו הוא צעד אחד — מבטלים בדיוק את מה שצריך, ומחזירים אם התחרטתם.</p></div>
+        <div class="card reveal"><div class="ic" style="background:#ffedd5">💾</div><h3 data-t="f6.t">נשמר לבד, עובד בלי אינטרנט</h3><p data-t="f6.p">הציורים נשמרים במכשיר אוטומטית — סוגרים היום, ממשיכים מחר בדיוק מאותה נקודה.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="show reveal">
+        <div class="shot"><img src="assets/screen-pages.jpg" alt="ספריית הדפים" data-alt="shot.pages"></div>
+        <div>
+          <div class="kicker" data-t="s1.kicker">דפים לכל גיל</div>
+          <h2 data-t="s1.title">ממנדלות מפורטות ועד דף ראשון לקטנטנים</h2>
+          <p class="lead" data-t="s1.lead">מסננים לפי נושא ולפי רמה — קל, בינוני או מפורט — ושומרים מועדפים בכוכב.</p>
+          <ul class="ticks">
+            <li data-t="s1.a">12 מנדלות בשלוש רמות קושי</li>
+            <li data-t="s1.b">12 דפים עם קווים עבים ואזורים גדולים</li>
+            <li data-t="s1.c">הדפים שלכם נשמרים ב"הציורים שלי"</li>
+          </ul>
+        </div>
+      </div>
+      <div class="show rev reveal">
+        <div class="shot"><img src="assets/screen-mandala.jpg" alt="צביעת מנדלה" data-alt="shot.mandala"></div>
+        <div>
+          <div class="kicker" data-t="s2.kicker">חלק ומהיר</div>
+          <h2 data-t="s2.title">ציור חלק, גם בטלפון</h2>
+          <p class="lead" data-t="s2.lead">המנוע נבנה מחדש לתגובה מיידית — הקו מופיע מתחת לאצבע, קווים שנחצים נשארים נקיים, ואצבע שנייה מזיזה ומגדילה את הדף.</p>
+          <ul class="ticks">
+            <li data-t="s2.a">מותאם למסכים מהירים של 120Hz</li>
+            <li data-t="s2.b">תמיכה בעט ודחיית כף יד</li>
+            <li data-t="s2.c">ייצוא לתמונה ולהדפסה</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="band reveal">
+        <div class="shield">🔒</div>
+        <div>
+          <h2 data-t="priv.title">התמונות של הילדים נשארות בבית</h2>
+          <p class="lead" data-t="priv.lead">ההמרה של תמונה לדף צביעה נעשית כולה בתוך הטלפון. התמונות לא נשלחות לשום שרת, לא נשמרות בענן ולא נכנסות לסטטיסטיקות.</p>
+          <a class="btn btn-ghost" style="border-color:#f9fafb" href="https://artistos.colordev.art/privacy.html" target="_blank" rel="noopener" data-t="priv.link">מדיניות הפרטיות</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="head reveal"><h2 data-t="faq.title">שאלות נפוצות</h2></div>
+      <div class="reveal">
+        <details><summary data-t="q1">איזה תמונות עובדות הכי טוב?</summary><p data-t="a1">חפץ אחד מקרוב, באור טוב ועל רקע פשוט — צעצוע, חיית מחמד, פרי או ספל. אפשר לסמן "להשאיר" או "להסיר" כדי לדייק את החפץ.</p></details>
+        <details><summary data-t="q2">צריך אינטרנט?</summary><p data-t="a2">לא. הציור, הדפים וההמרה מתמונה עובדים גם בלי חיבור.</p></details>
+        <details><summary data-t="q3">לאילו גילאים זה מתאים?</summary><p data-t="a3">מגיל 3 עם הדפים לקטנטנים והדלי, ועד מבוגרים שאוהבים מנדלות מפורטות.</p></details>
+        <details><summary data-t="q4">יש גרסה ל-iPhone?</summary><p data-t="a4">היא בדרך. בינתיים האפליקציה זמינה ב-Google Play.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap reveal">
+      <h2 data-t="final.title">מוכנים לצבוע?</h2>
+      <p class="lead" style="margin-inline:auto" data-t="final.lead">הורידו את Artistos והפכו את התמונה הבאה שלכם לדף צביעה.</p>
+      <div class="cta">
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=art.colordev.dafitzviya" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M3.6 2.3 13.4 12 3.6 21.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#facc15" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#3b82f6" d="M13.4 12 3.6 2.3c.3-.2.8-.2 1.2 0l12 6.3z"/><path fill="#f472b6" d="m13.4 12 3.4 3.4-12 6.3c-.4.2-.9.2-1.2 0z"/></svg>
+          <span><small data-t="cta.get">הורידו מ-</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">Artistos</a>
+    <nav>
+      <a href="https://artistos.colordev.art/privacy.html" target="_blank" rel="noopener" data-t="foot.privacy">פרטיות</a>
+      <a href="mailto:office@colordev.art">office@colordev.art</a>
+    </nav>
+    <span>© 2026 ColorDev</span>
+    <p class="credits" data-t="foot.credits">תמונות הדוגמה: Wikimedia Commons, נחלת הכלל / CC0. דפי הצביעה שלידן נוצרו באפליקציה.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const EN = {
+    'nav.photo': 'Photo to page', 'nav.features': 'Features', 'nav.privacy': 'Privacy', 'nav.faq': 'FAQ',
+    'hero.pill': 'New: AI that runs on your phone',
+    'hero.title': 'Every photo becomes <span class="scribble">a coloring page</span>',
+    'hero.lead': 'Snap the toy, the cat or the mug — and seconds later get clean outlines to color with a finger. Plus 72 ready pages, mandalas, real paper and brushes that feel like the real thing.',
+    'cta.get': 'Get it on', 'cta.ios': 'iPhone — coming soon',
+    'float.1': 'Real crayon texture', 'float.2': 'Nothing uploaded',
+    'photo.kicker': 'Photo to coloring page', 'photo.title': 'Drag to see the magic',
+    'photo.lead': 'The AI finds the object, removes the background and draws continuous, closed lines, so the paint bucket fills every area exactly. These results were made in the app itself.',
+    'ba.left': 'Photo', 'ba.right': 'Coloring page',
+    'ba.note': 'Three styles — Easy, Balanced and Detailed — and you can add or erase a line before you start coloring.',
+    'feat.kicker': "What's inside", 'feat.title': 'A little art studio in your pocket',
+    'f1.t': '72 coloring pages', 'f1.p': 'Animals, dinosaurs, sea, vehicles, space — and now 12 mandalas and 12 big, simple pages for little ones.',
+    'f2.t': 'Brushes that feel real', 'f2.p': 'Pencil, ink pen, marker, crayon and soft brush — with texture that reacts to the paper.',
+    'f3.t': '12 kinds of paper', 'f3.p': 'Sketchbook, watercolor, linen canvas, kraft, dark paper and more — switch paper without losing your drawing.',
+    'f4.t': 'Smart paint bucket', 'f4.p': 'One tap fills a whole area, and "stay inside the lines" keeps color where it belongs.',
+    'f5.t': 'Fearless undo', 'f5.p': 'Every stroke is one step — undo exactly what you want, and redo if you change your mind.',
+    'f6.t': 'Saves itself, works offline', 'f6.p': 'Drawings are saved on the device automatically — close today, continue tomorrow right where you left off.',
+    's1.kicker': 'Pages for every age', 's1.title': 'From detailed mandalas to a first page for toddlers',
+    's1.lead': 'Filter by topic and level — easy, medium or detailed — and star your favorites.',
+    's1.a': '12 mandalas in three levels', 's1.b': '12 pages with thick lines and big areas', 's1.c': 'Your pages are kept in My drawings',
+    's2.kicker': 'Smooth and fast', 's2.title': 'Smooth drawing, even on a phone',
+    's2.lead': 'The engine was rebuilt for instant response — the line appears under your finger, crossing strokes stay clean, and a second finger pans and zooms.',
+    's2.a': 'Tuned for fast 120 Hz screens', 's2.b': 'Stylus support with palm rejection', 's2.c': 'Export as an image or print',
+    'priv.title': "Your kids' photos stay at home",
+    'priv.lead': 'Turning a photo into a coloring page happens entirely on the phone. Photos are never sent to a server, stored in the cloud or added to analytics.',
+    'priv.link': 'Privacy policy',
+    'faq.title': 'Questions',
+    'q1': 'Which photos work best?', 'a1': 'One object, close up, in good light on a simple background — a toy, a pet, a fruit or a mug. Use Keep or Remove to refine the object.',
+    'q2': 'Do I need internet?', 'a2': 'No. Drawing, the pages and photo conversion all work offline.',
+    'q3': 'What ages is it for?', 'a3': 'From age 3 with the little-ones pages and the bucket, up to grown-ups who love detailed mandalas.',
+    'q4': 'Is there an iPhone version?', 'a4': "It's on its way. Meanwhile the app is available on Google Play.",
+    'final.title': 'Ready to color?', 'final.lead': 'Get Artistos and turn your next photo into a coloring page.',
+    'foot.privacy': 'Privacy', 'foot.credits': 'Example photos: Wikimedia Commons, public domain / CC0. The coloring pages next to them were made in the app.',
+    'shot.mandala': 'Coloring a mandala in Artistos', 'shot.pages': 'The page library',
+    'ex.car': 'Toy car', 'ex.teddy': 'Teddy bear', 'ex.kitten': 'Kitten', 'ex.mug': 'Mug',
+  }
+  const HE = {}
+  document.querySelectorAll('[data-t]').forEach((el) => { HE[el.dataset.t] = el.hasAttribute('data-html') ? el.innerHTML : el.textContent })
+  document.querySelectorAll('[data-alt]').forEach((el) => { HE[el.dataset.alt] = el.alt })
+  const set = (lang) => {
+    const d = lang === 'en' ? EN : HE
+    document.documentElement.lang = lang === 'en' ? 'en' : 'he'
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl'
+    document.body.classList.toggle('en', lang === 'en')
+    document.querySelectorAll('[data-t]').forEach((el) => { const v = d[el.dataset.t]; if (v == null) return; if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v })
+    document.querySelectorAll('[data-alt]').forEach((el) => { const v = d[el.dataset.alt]; if (v) el.alt = v })
+    document.getElementById('lang').textContent = lang === 'en' ? 'עב' : 'EN'
+    document.title = lang === 'en' ? 'Artistos — every photo becomes a coloring page' : 'Artistos — דפי צביעה מכל תמונה'
+    try { localStorage.setItem('artistos-landing-lang', lang) } catch {}
+  }
+  let lang = (() => { try { return localStorage.getItem('artistos-landing-lang') } catch { return null } })() || (/^he\b/i.test(navigator.language) ? 'he' : 'en')
+  const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'he') lang = q
+  set(lang)
+  document.getElementById('lang').addEventListener('click', () => { lang = lang === 'en' ? 'he' : 'en'; set(lang) })
+
+  // before / after slider (always left = photo, right = drawing, independent of text direction)
+  const ba = document.getElementById('ba')
+  const move = (x) => { const r = ba.getBoundingClientRect(); const v = Math.max(0, Math.min(1, (x - r.left) / r.width)); ba.style.setProperty('--cut', (v * 100).toFixed(2) + '%') }
+  let drag = false
+  ba.addEventListener('pointerdown', (e) => { drag = true; ba.setPointerCapture(e.pointerId); move(e.clientX) })
+  ba.addEventListener('pointermove', (e) => { if (drag) move(e.clientX) })
+  ba.addEventListener('pointerup', () => { drag = false })
+  ba.addEventListener('pointercancel', () => { drag = false })
+  // gentle hint animation once visible
+  let hinted = false
+  const hint = () => { if (hinted || matchMedia('(prefers-reduced-motion: reduce)').matches) return; hinted = true; let t0; const step = (t) => { t0 ??= t; const k = (t - t0) / 1600; if (k >= 1 || drag) { ba.style.setProperty('--cut', '50%'); return } ba.style.setProperty('--cut', (50 + Math.sin(k * Math.PI * 2) * 22).toFixed(2) + '%'); requestAnimationFrame(step) }; requestAnimationFrame(step) }
+  document.querySelectorAll('.ba-pick button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.ba-pick button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    const k = b.dataset.k
+    document.getElementById('ba-photo').src = `assets/${k}-photo.jpg`
+    document.getElementById('ba-lines').src = `assets/${k}-lines.png`
+  }))
+  // preload
+  ;['teddy-steiff', 'kitten-focused', 'mug-ovaltine'].forEach((k) => { new Image().src = `assets/${k}-lines.png` })
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.contains(ba)) hint(); io.unobserve(e.target) } }), { threshold: 0.15 })
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+})()
+</script>
+</body>
+</html>
