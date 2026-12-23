@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1016" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="מדיניות הפרטיות של "אפליקציית צביעה לילדים" (com.colordev.colorphoto) ושל Artistos (art.colordev.dafitzviya) מאת המפתח ColorDev.art — מה נשמר במכשיר, מה נשלח לשרת, שירותי צד שלישי, ילדים, מחיקת מידע ויצירת קשר: office@colordev.art" />
+  <link rel="canonical" href="https://yprods.github.io/artistos-landing/privacy.html" />
+  <title>מדיניות פרטיות · אפליקציית צביעה לילדים · Artistos · ColorDev.art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --text: #0f172a;
+      --text-2: #455368;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --border: rgba(15, 23, 42, 0.1);
+      --ok: #047857;
+      --ok-soft: #dcfce7;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1016;
+        --surface: #161d2a;
+        --surface-2: #1f2938;
+        --text: #f1f5f9;
+        --text-2: #b8c5d9;
+        --muted: #8b9bb0;
+        --accent: #7aa8ff;
+        --accent-soft: rgba(122, 168, 255, 0.14);
+        --border: rgba(255, 255, 255, 0.1);
+        --ok: #a7f3d0;
+        --ok-soft: rgba(16, 185, 129, 0.16);
+        --warn: #fde68a;
+        --warn-soft: rgba(245, 158, 11, 0.16);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, sans-serif;
+      background:
+        radial-gradient(560px 360px at 90% -5%, rgba(244, 114, 182, 0.12), transparent 70%),
+        radial-gradient(560px 380px at -10% 20%, rgba(56, 189, 248, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; border-radius: 8px; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.65rem max(16px, env(safe-area-inset-right)) 0.65rem max(16px, env(safe-area-inset-left));
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 0.55rem; color: var(--text); font-weight: 700; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fbf8f3; box-shadow: 0 0 0 2px var(--surface); }
+    .topbar .spacer { flex: 1; }
+    .lang { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+    .lang button {
+      font: inherit; font-size: 0.85rem; font-weight: 600; border: 0; cursor: pointer;
+      min-height: 34px; padding: 0 0.85rem; border-radius: 999px; background: transparent; color: var(--text-2);
+    }
+    .lang button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+    header.hero { text-align: center; padding: 2.5rem 0 1.75rem; }
+    .hero-art { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto 1rem; background: #fbf8f3; box-shadow: 0 0 0 5px var(--surface), 0 12px 30px rgba(15, 23, 42, 0.14); }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    h1 { font-family: 'Fredoka', 'Heebo', sans-serif; font-size: clamp(1.8rem, 6vw, 2.4rem); margin: 0; letter-spacing: -0.01em; line-height: 1.2; }
+    .hero p { margin: 0.4rem 0 0; color: var(--text-2); }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+    .chip { font-size: 0.85rem; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.8rem; }
+
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin: 0 0 1.75rem; }
+    .sum { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .sum .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; background: var(--ok-soft); margin-bottom: 0.5rem; }
+    .sum strong { display: block; font-size: 1rem; }
+    .sum span { color: var(--muted); font-size: 0.9rem; line-height: 1.45; display: block; margin-top: 0.15rem; }
+
+    nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+    nav.toc strong { display: block; margin-bottom: 0.4rem; font-size: 0.85rem; color: var(--muted); letter-spacing: 0.03em; }
+    nav.toc ol { margin: 0; padding-inline-start: 1.25rem; columns: 2 220px; column-gap: 2rem; }
+    nav.toc li { margin: 0.2rem 0; break-inside: avoid; }
+
+    section.block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.25rem; margin-bottom: 0.9rem; box-shadow: var(--shadow); }
+    section.block h2 { font-size: 1.15rem; margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.55rem; }
+    section.block h2 .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 9px; display: inline-grid; place-items: center; font-size: 0.85rem; background: var(--accent-soft); color: var(--accent); }
+    section.block p { margin: 0.35rem 0; color: var(--text-2); }
+    section.block ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; color: var(--text-2); }
+    section.block li { margin: 0.3rem 0; }
+    section.block li strong, section.block p strong { color: var(--text); }
+    .two { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+    @media (min-width: 720px) { .two { grid-template-columns: 1fr 1fr; } }
+    .sub { background: var(--surface-2); border-radius: 14px; padding: 0.85rem 1rem; }
+    .sub h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+    .sub ul { margin-top: 0.25rem; }
+    .note { margin-top: 0.6rem; background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 0.65rem 0.9rem; font-size: 0.93rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.93rem; }
+    th, td { text-align: start; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+    td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+    td { color: var(--text-2); }
+    @media (max-width: 560px) {
+      table, tbody, tr, td { display: block; }
+      thead { display: none; }
+      tr { border-bottom: 1px solid var(--border); padding: 0.45rem 0; }
+      td { border: 0; padding: 0.1rem 0; white-space: normal !important; }
+    }
+
+    .contact { background: linear-gradient(155deg, var(--accent-soft), transparent), var(--surface); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0 1.1rem;
+      border-radius: 14px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    }
+    .btn:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); }
+    body[data-lang="en"] .btn.primary { color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0c1016; } }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1rem; margin-bottom: 0.5rem; }
+
+    [data-lang-block] { display: none; }
+    body[data-lang="he"] [data-lang-block="he"],
+    body[data-lang="en"] [data-lang-block="en"] { display: block; }
+  </style>
+</head>
+<body data-lang="he">
+  <div class="topbar">
+    <a class="brand" href="./index.html"><img src="./assets/icon.png" alt="" /> <span data-t="brand">דפי צביעה</span></a>
+    <span class="spacer"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="he" aria-pressed="true">עברית</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ───────────────────────── HEBREW ───────────────────────── -->
+    <div data-lang-block="he" lang="he" dir="rtl">
+      <header class="hero">
+        <div class="hero-art"><img src="./assets/icon.png" alt="" /></div>
+        <h1>מדיניות פרטיות</h1>
+        <p>אפליקציית צביעה לילדים · Artistos · מפתח: ColorDev.art</p>
+        <div class="chips">
+          <span class="chip">עודכן: 23 בדצמבר 2026</span>
+          <span class="chip">Google Play: <bdi dir="ltr">com.colordev.colorphoto</bdi></span>
+          <span class="chip">Google Play: <bdi dir="ltr">art.colordev.dafitzviya</bdi></span>
+          <span class="chip">App Store: <bdi dir="ltr">colordev.art</bdi></span>
+          <span class="chip">אתר: artistos.colordev.art</span>
+        </div>
+      </header>
+
+      <div class="summary" aria-label="תקציר">
+        <div class="sum"><div class="ico">📱</div><strong>התמונות נשארות אצלך</strong><span>המרה לקווי מתאר, צביעה והסרת רקע מתבצעות במכשיר.</span></div>
+        <div class="sum"><div class="ico">🙅</div><strong>בלי חשבון ובלי פרסומות</strong><span>אין הרשמה, אין מעקב פרסומי ואין מכירת מידע.</span></div>
+        <div class="sum"><div class="ico">🔗</div><strong>שרת רק כשצריך</strong><span>חדר ציור משותף ומונה שימוש אנונימי — זה הכול.</span></div>
+      </div>
+
+      <nav class="toc" aria-label="תוכן עניינים">
+        <strong>תוכן עניינים</strong>
+        <ol>
+          <li><a href="#he-who">מי אנחנו</a></li>
+          <li><a href="#he-local">מה נשמר במכשיר</a></li>
+          <li><a href="#he-server">מה נשלח לשרת שלנו</a></li>
+          <li><a href="#he-perm">הרשאות מכשיר</a></li>
+          <li><a href="#he-third">שירותי צד שלישי</a></li>
+          <li><a href="#he-not">מה איננו עושים</a></li>
+          <li><a href="#he-kids">ילדים</a></li>
+          <li><a href="#he-retain">שמירה ומחיקה</a></li>
+          <li><a href="#he-rights">הזכויות שלך</a></li>
+          <li><a href="#he-security">אבטחה</a></li>
+          <li><a href="#he-changes">שינויים במדיניות</a></li>
+          <li><a href="#he-contact">יצירת קשר</a></li>
+        </ol>
+      </nav>
+
+      <section class="block" id="he-who">
+        <h2><span class="n">1</span>מי אנחנו</h2>
+        <p>המפתח והגורם האחראי למידע הוא <strong>ColorDev.art</strong> (חשבון המפתח ב-Google Play: ColorDev.art, דוא״ל <a href="mailto:office@colordev.art">office@colordev.art</a>).</p>
+        <p>מדיניות זו חלה על האפליקציות הבאות, שמפרסם ColorDev.art, ועל האתר <a href="https://artistos.colordev.art/">artistos.colordev.art</a>:</p>
+        <ul>
+          <li><strong>אפליקציית צביעה לילדים</strong> — Google Play, מזהה <bdi dir="ltr">com.colordev.colorphoto</bdi>; App Store, מזהה <bdi dir="ltr">colordev.art</bdi>.</li>
+          <li><strong>Artistos</strong> (דפי צביעה) — Google Play, מזהה <bdi dir="ltr">art.colordev.dafitzviya</bdi>.</li>
+        </ul>
+        <p>האפליקציות הופכות תמונות לדפי צביעה ומאפשרות צביעה דיגיטלית, תבניות, ייצוא וחדר ציור משותף.</p>
+      </section>
+
+      <section class="block" id="he-local">
+        <h2><span class="n">2</span>מה נשמר במכשיר שלך בלבד</h2>
+        <ul>
+          <li><strong>ציורים, גלריה ושכבות</strong> — באחסון המקומי של האפליקציה/הדפדפן.</li>
+          <li><strong>העדפות</strong> — שפה, מצב (ילד / מלווה / מבוגר), מצב כהה, גודל מברשת, גודל דף ועוד.</li>
+          <li><strong>שם תצוגה</strong> — רק אם הזנת אותו (לשימוש בחדר משותף).</li>
+          <li><strong>מזהה מכשיר אקראי</strong> — מחרוזת אקראית שנוצרת באפליקציה, לא קשורה לשמך, למספר הטלפון או למזהי החומרה של המכשיר.</li>
+        </ul>
+        <p>תמונות שצילמת או העלית מעובדות <strong>במכשיר</strong> (כולל הסרת רקע באמצעות בינה מלאכותית) ואינן מועלות לשרתים שלנו.</p>
+      </section>
+
+      <section class="block" id="he-server">
+        <h2><span class="n">3</span>מה נשלח לשרת שלנו</h2>
+        <table>
+          <thead><tr><th>מתי</th><th>מה נשלח</th><th>למה</th></tr></thead>
+          <tbody>
+            <tr><td>בפתיחת האפליקציה</td><td>מזהה המכשיר האקראי בלבד</td><td>ספירת מספר המכשירים הייחודיים שהשתמשו באפליקציה (סטטיסטיקה אנונימית).</td></tr>
+            <tr><td>חדר ציור משותף</td><td>תמונות־מצב של הציור, אירועי ציור, שם התצוגה (אם הוזן) ומזהה המכשיר</td><td>סנכרון הציור בין המשתתפים בזמן אמת. רק מי שקיבל את הקישור יכול להצטרף.</td></tr>
+            <tr><td>קטגוריות משותפות</td><td>שמות קטגוריות/תבניות שמנהל הוסיף</td><td>הצגת אותן קטגוריות לכל המשתמשים.</td></tr>
+            <tr><td>כל בקשה לשרת</td><td>כתובת IP (טכנית)</td><td>הגבלת קצב ומניעת שימוש לרעה. נשמרת זמנית בלבד ואינה משויכת לזהותך.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" id="he-perm">
+        <h2><span class="n">4</span>הרשאות מכשיר</h2>
+        <ul>
+          <li><strong>מצלמה</strong> — רק כשבוחרים "צילום", כדי לצלם תמונה ולהפוך אותה לדף צביעה.</li>
+          <li><strong>תמונות וקבצים</strong> — רק כשבוחרים תמונה להעלאה או שומרים ציור למכשיר.</li>
+          <li><strong>אינטרנט</strong> — לחדר משותף, תבניות, חיפוש תמונות והורדת מודל הסרת הרקע.</li>
+        </ul>
+        <p>אפשר לבטל הרשאות בכל עת בהגדרות המכשיר. האפליקציה אינה ניגשת למיקום, לאנשי קשר או למיקרופון.</p>
+      </section>
+
+      <section class="block" id="he-third">
+        <h2><span class="n">5</span>שירותי צד שלישי</h2>
+        <p>השירותים הבאים מופעלים רק כשמשתמשים בתכונה הרלוונטית. לכל אחד מדיניות פרטיות משלו.</p>
+        <ul>
+          <li><strong>Wikimedia Commons</strong> — חיפוש תמונות לצביעה (נשלחת מילת החיפוש).</li>
+          <li><strong>Google (TensorFlow)</strong> — הורדת מודל ה-AI להסרת רקע. התמונה עצמה <strong>לא</strong> נשלחת.</li>
+          <li><strong>Google Fonts</strong> — טעינת גופנים.</li>
+          <li><strong>QR Server</strong> (<bdi dir="ltr">api.qrserver.com</bdi>) — יצירת קוד QR לקישור האתר בלבד.</li>
+          <li><strong>Google Play / App Store</strong> — הורדה, התקנה ועדכונים.</li>
+          <li><strong>PayPal</strong> — רק אם בחרת לתרום דרך הקישור.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="he-not">
+        <h2><span class="n">6</span>מה איננו עושים</h2>
+        <ul>
+          <li>אין פרסומות ואין מעקב פרסומי.</li>
+          <li>אין צורך בהרשמה, חשבון, אימייל או מספר טלפון.</li>
+          <li>איננו מוכרים, משכירים או משתפים מידע אישי לצרכים שיווקיים.</li>
+          <li>איננו משתמשים בתמונות שלך לאימון מודלים.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="he-kids">
+        <h2><span class="n">7</span>ילדים</h2>
+        <p>האפליקציה מיועדת גם לילדים. איננו אוספים ביודעין מידע אישי מילדים. שם התצוגה הוא אופציונלי — מומלץ להשתמש בכינוי ולא בשם מלא.</p>
+        <div class="note">מומלץ להשתמש בחדר הציור המשותף ובשליחת קישורים רק בליווי הורה או אפוטרופוס.</div>
+      </section>
+
+      <section class="block" id="he-retain">
+        <h2><span class="n">8</span>שמירת מידע ומחיקה</h2>
+        <ul>
+          <li><strong>מידע במכשיר</strong> — נמחק כשמוחקים את האפליקציה או מנקים את נתוני האתר/האפליקציה.</li>
+          <li><strong>חדרים משותפים</strong> — נשמרים בשרת לזמן מוגבל לצורך הסנכרון ונמחקים מעת לעת.</li>
+          <li><strong>מונה המכשירים</strong> — שומר רק מזהים אקראיים, ללא מידע מזהה.</li>
+          <li>לבקשת מחיקה של מידע בשרת כתבו ל-<a href="mailto:office@colordev.art?subject=%D7%91%D7%A7%D7%A9%D7%AA%20%D7%9E%D7%97%D7%99%D7%A7%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2">office@colordev.art</a>.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="he-rights">
+        <h2><span class="n">9</span>הזכויות שלך</h2>
+        <p>בהתאם לחוק הגנת הפרטיות בישראל וכל דין חל אחר (כולל GDPR כשהוא חל), אפשר לבקש עיון, תיקון או מחיקה של מידע שנשמר בשרתים שלנו. נשיב תוך 30 יום.</p>
+      </section>
+
+      <section class="block" id="he-security">
+        <h2><span class="n">10</span>אבטחה</h2>
+        <p>התקשורת עם השרת מוצפנת (HTTPS), הגישה לחדרים מוגבלת לבעלי קישור, ויש הגבלת קצב נגד שימוש לרעה. אין שיטה מאובטחת לחלוטין, אך אנו שומרים רק את המינימום הנדרש.</p>
+      </section>
+
+      <section class="block" id="he-changes">
+        <h2><span class="n">11</span>שינויים במדיניות</h2>
+        <p>אם נעדכן את המדיניות, נפרסם את הגרסה החדשה בעמוד זה ונעדכן את תאריך העדכון למעלה.</p>
+      </section>
+
+      <section class="block contact" id="he-contact">
+        <h2><span class="n">12</span>יצירת קשר</h2>
+        <p>לכל שאלה בנושא פרטיות, בקשת מחיקה או משוב:</p>
+        <p><strong>ColorDev.art — אפליקציית צביעה לילדים, Artistos</strong><br />דוא״ל: <a href="mailto:office@colordev.art">office@colordev.art</a></p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:office@colordev.art?subject=%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA%20-%20%D7%93%D7%A4%D7%99%20%D7%A6%D7%91%D7%99%D7%A2%D7%94">✉️ office@colordev.art</a>
+          <a class="btn" href="https://artistos.colordev.art/">🌐 artistos.colordev.art</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ───────────────────────── ENGLISH ───────────────────────── -->
+    <div data-lang-block="en" lang="en" dir="ltr">
+      <header class="hero">
+        <div class="hero-art"><img src="./assets/icon.png" alt="" /></div>
+        <h1>Privacy Policy</h1>
+        <p>Coloring App for Kids (אפליקציית צביעה לילדים) · Artistos · Developer: ColorDev.art</p>
+        <div class="chips">
+          <span class="chip">Updated: December 23, 2026</span>
+          <span class="chip">Google Play: com.colordev.colorphoto</span>
+          <span class="chip">Google Play: art.colordev.dafitzviya</span>
+          <span class="chip">App Store: colordev.art</span>
+          <span class="chip">Site: artistos.colordev.art</span>
+        </div>
+      </header>
+
+      <div class="summary" aria-label="Summary">
+        <div class="sum"><div class="ico">📱</div><strong>Your photos stay with you</strong><span>Outlines, coloring and background removal run on your device.</span></div>
+        <div class="sum"><div class="ico">🙅</div><strong>No account, no ads</strong><span>No sign-up, no ad tracking, and we never sell data.</span></div>
+        <div class="sum"><div class="ico">🔗</div><strong>Server only when needed</strong><span>Shared drawing rooms and an anonymous usage counter — that's it.</span></div>
+      </div>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>CONTENTS</strong>
+        <ol>
+          <li><a href="#en-who">Who we are</a></li>
+          <li><a href="#en-local">Stored on your device</a></li>
+          <li><a href="#en-server">Sent to our server</a></li>
+          <li><a href="#en-perm">Device permissions</a></li>
+          <li><a href="#en-third">Third-party services</a></li>
+          <li><a href="#en-not">What we don't do</a></li>
+          <li><a href="#en-kids">Children</a></li>
+          <li><a href="#en-retain">Retention &amp; deletion</a></li>
+          <li><a href="#en-rights">Your rights</a></li>
+          <li><a href="#en-security">Security</a></li>
+          <li><a href="#en-changes">Changes</a></li>
+          <li><a href="#en-contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <section class="block" id="en-who">
+        <h2><span class="n">1</span>Who we are</h2>
+        <p>The developer responsible for your data is <strong>ColorDev.art</strong> (Google Play developer account: ColorDev.art, email <a href="mailto:office@colordev.art">office@colordev.art</a>).</p>
+        <p>This policy covers these apps published by ColorDev.art, and the website <a href="https://artistos.colordev.art/">artistos.colordev.art</a>:</p>
+        <ul>
+          <li><strong>אפליקציית צביעה לילדים</strong> (Coloring App for Kids) — Google Play ID <code>com.colordev.colorphoto</code>; App Store ID <code>colordev.art</code>.</li>
+          <li><strong>Artistos</strong> (Coloring Pages) — Google Play ID <code>art.colordev.dafitzviya</code>.</li>
+        </ul>
+        <p>The apps turn photos into coloring pages and offer digital coloring, templates, export and shared drawing rooms.</p>
+      </section>
+
+      <section class="block" id="en-local">
+        <h2><span class="n">2</span>Stored only on your device</h2>
+        <ul>
+          <li><strong>Drawings, gallery and layers</strong> — in the app's / browser's local storage.</li>
+          <li><strong>Preferences</strong> — language, mode (child / companion / adult), dark mode, brush and page size, etc.</li>
+          <li><strong>Display name</strong> — only if you enter one (used in shared rooms).</li>
+          <li><strong>Random device ID</strong> — a random string created by the app; not linked to your name, phone number or hardware identifiers.</li>
+        </ul>
+        <p>Photos you take or upload are processed <strong>on your device</strong> (including AI background removal) and are not uploaded to our servers.</p>
+      </section>
+
+      <section class="block" id="en-server">
+        <h2><span class="n">3</span>What is sent to our server</h2>
+        <table>
+          <thead><tr><th>When</th><th>What</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>When the app opens</td><td>The random device ID only</td><td>Counting unique devices that used the app (anonymous statistic).</td></tr>
+            <tr><td>Shared drawing room</td><td>Drawing snapshots, drawing events, display name (if set) and device ID</td><td>Real-time sync between participants. Only people with the link can join.</td></tr>
+            <tr><td>Shared categories</td><td>Category/template names added by an admin</td><td>Showing the same categories to all users.</td></tr>
+            <tr><td>Any server request</td><td>IP address (technical)</td><td>Rate limiting and abuse prevention. Kept only temporarily and not linked to your identity.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block" id="en-perm">
+        <h2><span class="n">4</span>Device permissions</h2>
+        <ul>
+          <li><strong>Camera</strong> — only when you choose "Take a photo", to turn it into a coloring page.</li>
+          <li><strong>Photos &amp; files</strong> — only when you pick an image or save a drawing to your device.</li>
+          <li><strong>Internet</strong> — for shared rooms, templates, image search and downloading the background-removal model.</li>
+        </ul>
+        <p>You can revoke permissions at any time in your device settings. The app does not access your location, contacts or microphone.</p>
+      </section>
+
+      <section class="block" id="en-third">
+        <h2><span class="n">5</span>Third-party services</h2>
+        <p>These are used only when you use the related feature. Each has its own privacy policy.</p>
+        <ul>
+          <li><strong>Wikimedia Commons</strong> — image search for coloring (your search term is sent).</li>
+          <li><strong>Google (TensorFlow)</strong> — downloading the AI background-removal model. Your photo is <strong>not</strong> sent.</li>
+          <li><strong>Google Fonts</strong> — loading fonts.</li>
+          <li><strong>QR Server</strong> (api.qrserver.com) — generating a QR code for the website link only.</li>
+          <li><strong>Google Play / App Store</strong> — download, installation and updates.</li>
+          <li><strong>PayPal</strong> — only if you choose to donate via the link.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="en-not">
+        <h2><span class="n">6</span>What we don't do</h2>
+        <ul>
+          <li>No ads and no ad tracking.</li>
+          <li>No sign-up, account, email or phone number required.</li>
+          <li>We do not sell, rent or share personal data for marketing.</li>
+          <li>We do not use your photos to train models.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="en-kids">
+        <h2><span class="n">7</span>Children</h2>
+        <p>The app is designed to be used by children too. We do not knowingly collect personal information from children. The display name is optional — we recommend a nickname rather than a full name.</p>
+        <div class="note">We recommend using shared drawing rooms and sending links only with a parent or guardian.</div>
+      </section>
+
+      <section class="block" id="en-retain">
+        <h2><span class="n">8</span>Retention &amp; deletion</h2>
+        <ul>
+          <li><strong>On-device data</strong> — deleted when you uninstall the app or clear site/app data.</li>
+          <li><strong>Shared rooms</strong> — kept on the server for a limited time for syncing and removed periodically.</li>
+          <li><strong>Device counter</strong> — stores random IDs only, with no identifying information.</li>
+          <li>To request deletion of server-side data, email <a href="mailto:office@colordev.art?subject=Data%20deletion%20request">office@colordev.art</a>.</li>
+        </ul>
+      </section>
+
+      <section class="block" id="en-rights">
+        <h2><span class="n">9</span>Your rights</h2>
+        <p>Under the Israeli Privacy Protection Law and any other applicable law (including GDPR where it applies), you may request access to, correction of, or deletion of data stored on our servers. We will respond within 30 days.</p>
+      </section>
+
+      <section class="block" id="en-security">
+        <h2><span class="n">10</span>Security</h2>
+        <p>Communication with our server is encrypted (HTTPS), room access is limited to link holders, and rate limiting guards against abuse. No method is perfectly secure, but we keep only the minimum needed.</p>
+      </section>
+
+      <section class="block" id="en-changes">
+        <h2><span class="n">11</span>Changes to this policy</h2>
+        <p>If we update this policy, we will publish the new version on this page and update the date at the top.</p>
+      </section>
+
+      <section class="block contact" id="en-contact">
+        <h2><span class="n">12</span>Contact</h2>
+        <p>For any privacy question, deletion request or feedback:</p>
+        <p><strong>ColorDev.art — Coloring App for Kids, Artistos</strong><br />Email: <a href="mailto:office@colordev.art">office@colordev.art</a></p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:office@colordev.art?subject=Privacy%20-%20Coloring%20Pages">✉️ office@colordev.art</a>
+          <a class="btn" href="https://artistos.colordev.art/">🌐 artistos.colordev.art</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="links">
+        <a href="./" data-t="app">כניסה לאפליקציה</a>
+        <a href="./index.html" data-t="about">אודות</a>
+        <a href="mailto:office@colordev.art">office@colordev.art</a>
+      </div>
+      <div>© <span id="y">2026</span> ColorDev.art</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var T = {
+        he: { brand: 'דפי צביעה', app: 'כניסה לאפליקציה', about: 'אודות', title: 'מדיניות פרטיות · אפליקציית צביעה לילדים · Artistos · ColorDev.art' },
+        en: { brand: 'Coloring Pages', app: 'Open the app', about: 'About', title: 'Privacy Policy · Coloring App for Kids · Artistos · ColorDev.art' }
+      };
+      function setLang(l) {
+        l = l === 'en' ? 'en' : 'he';
+        document.body.setAttribute('data-lang', l);
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
+        document.title = T[l].title;
+        document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[l][el.getAttribute('data-t')]; });
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === l)); });
+        try { history.replaceState(null, '', '?lang=' + l + location.hash); } catch (e) {}
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+      });
+      var q = (location.search.match(/[?&]lang=(he|en)/) || [])[1];
+      var stored = null;
+      try { stored = localStorage.getItem('colorphoto_lang'); } catch (e) {}
+      setLang(q || stored || ((navigator.language || '').slice(0, 2) === 'he' ? 'he' : 'en'));
+      document.getElementById('y').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
